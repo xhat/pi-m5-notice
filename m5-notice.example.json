@@ -1,0 +1,33 @@
+{
+  "enabled": true,
+  "mode": "meaningful",
+  "minToolCalls": 1,
+  "minDurationMs": 0,
+  "summary": "short",
+  "maxSummaryChars": 100,
+  "notifyOnError": true,
+  "notifyOnAbort": true,
+  "notifyOnWaiting": true,
+  "titlePrefix": "Pi",
+  "volume": 0,
+  "mqtt": {
+    "host": "broker.emqx.io",
+    "port": 1883,
+    "username": "",
+    "password": "",
+    "topic": "m5/notice",
+    "clientIdPrefix": "pi-m5-notice"
+  },
+  "sounds": {
+    "success": "success",
+    "error": "error",
+    "aborted": "alert",
+    "waiting": "ping"
+  },
+  "colors": {
+    "success": "green",
+    "error": "red",
+    "aborted": "orange",
+    "waiting": "cyan"
+  }
+}

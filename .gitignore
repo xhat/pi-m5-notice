@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+*.log
+.env
+coverage/
+
+# Local per-machine config: never commit
+m5-notice.json
+m5-notice.local.json
+*.local.json

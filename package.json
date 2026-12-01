@@ -1,0 +1,53 @@
+{
+  "name": "pi-m5-notice",
+  "version": "0.1.2",
+  "description": "Automatic M5Stack task-completion notices for Pi (agent_settled hook + manual MQTT tool/CLI)",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "m5stack",
+    "mqtt",
+    "notification"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/m5-notice.js"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  },
+  "bin": {
+    "m5-notice": "./bin/m5-notice.js"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "files": [
+    "extensions",
+    "src",
+    "bin",
+    "skills",
+    "docs",
+    "m5-notice.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xhat/pi-m5-notice.git"
+  },
+  "homepage": "https://github.com/xhat/pi-m5-notice",
+  "bugs": {
+    "url": "https://github.com/xhat/pi-m5-notice/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
