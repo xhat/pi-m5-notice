@@ -1,6 +1,6 @@
 {
   "name": "pi-m5-notice",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Automatic M5Stack task-completion notices for Pi (agent_settled hook + manual MQTT tool/CLI)",
   "type": "module",
   "license": "MIT",

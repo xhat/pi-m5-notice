@@ -58,7 +58,7 @@ Current behavior:
 - Failure → `error` / red.
 - Aborted → `alert` / orange.
 - Waiting for confirmation → `ping` / cyan.
-- Summary text is capped at 100 Unicode characters.
+- Summary text is capped at 20 Unicode characters.
 
 Commands:
 

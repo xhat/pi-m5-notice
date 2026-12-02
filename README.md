@@ -6,7 +6,7 @@ plus a manual `m5_notify` tool and CLI.
 - Trigger: `agent_settled` (after retries, compaction, queued work; not `agent_end`)
 - Only tasks with actual tool calls (pure chat is ignored)
 - Notifies on success, failure, abort, and "waiting for confirmation"
-- Summary is capped at **100 Unicode characters**
+- Summary is capped at **20 Unicode characters**
 - Direct MQTT (no webhook / extra service)
 - Manual tool + CLI retained for on-demand notices
 - Pluggable future transports: `src/mqtt.js` is isolated
@@ -15,7 +15,7 @@ plus a manual `m5_notify` tool and CLI.
 
 ```bash
 # install on this machine (once per machine)
-pi install git:github.com/xhat/pi-m5-notice@v0.1.2
+pi install git:github.com/xhat/pi-m5-notice@v0.1.3
 
 # or track the latest main branch
 pi install git:github.com/xhat/pi-m5-notice@main
@@ -45,7 +45,7 @@ To create a local config, copy the template **only if you do not already have on
 ```bash
 mkdir -p ~/.pi/agent
 test -e ~/.pi/agent/m5-notice.json || \
-  curl -fsSL https://raw.githubusercontent.com/xhat/pi-m5-notice/v0.1.2/m5-notice.example.json \
+  curl -fsSL https://raw.githubusercontent.com/xhat/pi-m5-notice/v0.1.3/m5-notice.example.json \
     -o ~/.pi/agent/m5-notice.json
 chmod 600 ~/.pi/agent/m5-notice.json
 ```
@@ -61,7 +61,7 @@ Defaults:
   "minToolCalls": 1,
   "minDurationMs": 0,
   "summary": "short",
-  "maxSummaryChars": 100,
+  "maxSummaryChars": 20,
   "notifyOnError": true,
   "notifyOnAbort": true,
   "notifyOnWaiting": true,
@@ -107,11 +107,12 @@ M5_NOTICE_DEBUG=1
 Text example:
 
 ```text
-完成 · 2m18s · 12 个工具 · 重构 M5Stack 固件并通过实机验证
+修复登录问题
 ```
 
-The whole text is capped at 100 Unicode code points (Chinese character = 1).
-Code fences and Markdown links are stripped from the summary.
+The text is capped at 20 Unicode code points (Chinese character = 1).
+Code fences and Markdown links are stripped from the summary. The title still
+carries the project and status, e.g. `Pi · m5stack 完成`.
 
 Meaningful = at least one tool call (`read`, `bash`, `edit`, `write`, `web_search`, ...).
 `m5_notify` itself does not count, so manually sending a notice never triggers a
@@ -182,7 +183,7 @@ node bin/m5-notice.js test
 End-to-end extension test (uses a real tool and sends a real notice):
 
 ```bash
-pi --no-session -e git:github.com/xhat/pi-m5-notice@v0.1.2 \
+pi --no-session -e git:github.com/xhat/pi-m5-notice@v0.1.3 \
   --tools bash -p "Use the bash tool to run: echo m5-notice-extension-test"
 ```
 
@@ -192,7 +193,7 @@ pi --no-session -e git:github.com/xhat/pi-m5-notice@v0.1.2 \
 extensions/m5-notice.js   agent_settled hook, m5_notify tool, /m5-notice command
 src/config.js             defaults + config loader
 src/mqtt.js               minimal MQTT 3.1.1 publisher
-src/format.js             summary cleanup, 100-char cap, title byte cap
+src/format.js             summary cleanup, 20-char cap, title byte cap
 src/send.js               JSON payload + publish
 bin/m5-notice.js          manual CLI
 skills/m5-notice/SKILL.md manual usage skill

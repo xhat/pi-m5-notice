@@ -18,7 +18,7 @@ export const DEFAULTS = {
   minToolCalls: 1,
   minDurationMs: 0,
   summary: "short", // none | short
-  maxSummaryChars: 100,
+  maxSummaryChars: 20,
   notifyOnError: true,
   notifyOnAbort: true,
   notifyOnWaiting: true,
@@ -133,7 +133,7 @@ export function loadConfig() {
 
   cfg.mode = normalizeMode(cfg.mode);
   cfg.summary = normalizeSummary(cfg.summary);
-  cfg.maxSummaryChars = clampInt(cfg.maxSummaryChars, 20, 599, 100);
+  cfg.maxSummaryChars = clampInt(cfg.maxSummaryChars, 20, 599, 20);
   cfg.minToolCalls = clampInt(cfg.minToolCalls, 0, 1000, 1);
   cfg.minDurationMs = clampInt(cfg.minDurationMs, 0, 24 * 3600 * 1000, 0);
   cfg.volume = clampInt(cfg.volume, 0, 255, 0);

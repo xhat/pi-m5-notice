@@ -23,7 +23,7 @@ Each publish uses a unique generated Client ID; never reuse the M5 device ID.
 ```json
 {
   "title": "Pi · m5stack 完成",
-  "text": "完成 · 2m18s · 12 个工具 · 重构固件并通过实机验证",
+  "text": "重构固件并完成实机验证",
   "sound": "success",
   "color": "green",
   "volume": 0,

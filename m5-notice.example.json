@@ -4,7 +4,7 @@
   "minToolCalls": 1,
   "minDurationMs": 0,
   "summary": "short",
-  "maxSummaryChars": 100,
+  "maxSummaryChars": 20,
   "notifyOnError": true,
   "notifyOnAbort": true,
   "notifyOnWaiting": true,

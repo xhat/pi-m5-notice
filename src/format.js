@@ -103,7 +103,7 @@ function statusColor(cfg, status) {
 
 /**
  * Build the automatic task-completion notice. `text` is guaranteed to be at
- * most cfg.maxSummaryChars Unicode code points (default 100).
+ * most cfg.maxSummaryChars Unicode code points (default 20).
  */
 export function buildAutoNotice({
   cfg,
@@ -121,13 +121,15 @@ export function buildAutoNotice({
     47,
   );
 
-  const meta = [label, formatDuration(durationMs)];
-  if (toolCalls > 0) meta.push(`${toolCalls} 个工具`);
-
   const clean = cfg.summary === "none" ? "" : cleanSummary(summary || errorText || "");
-  let text = meta.join(" · ");
-  if (clean) text += ` · ${clean}`;
-  text = truncateChars(text, cfg.maxSummaryChars || 100);
+  const fallback = {
+    completed: "任务完成",
+    error: "任务失败",
+    aborted: "任务已中止",
+    waiting: "等待你的确认",
+  }[status] || "任务完成";
+  let text = clean || fallback;
+  text = truncateChars(text, cfg.maxSummaryChars || 20);
 
   return {
     title,
@@ -139,7 +141,7 @@ export function buildAutoNotice({
   };
 }
 
-/** Manual notifications via the m5_notify tool / CLI are not capped at 100 chars. */
+/** Manual notifications via the m5_notify tool / CLI are not capped at 20 chars. */
 export function buildManualNotice(cfg, input) {
   const text = truncateUtf8(String(input.text || ""), 599);
   const title = input.title ? truncateUtf8(String(input.title), 47) : "";

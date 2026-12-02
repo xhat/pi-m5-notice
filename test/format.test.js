@@ -14,7 +14,7 @@ import { DEFAULTS } from "../src/config.js";
 
 const cfg = {
   ...DEFAULTS,
-  maxSummaryChars: 100,
+  maxSummaryChars: 20,
   summary: "short",
   titlePrefix: "Pi",
   sounds: DEFAULTS.sounds,
@@ -27,7 +27,7 @@ test("truncateChars counts Unicode code points", () => {
   assert.ok(out.endsWith("…"));
 });
 
-test("auto notice text is capped at 100 characters", () => {
+test("auto notice text is capped at 20 characters", () => {
   const notice = buildAutoNotice({
     cfg,
     status: "completed",
@@ -36,10 +36,25 @@ test("auto notice text is capped at 100 characters", () => {
     durationMs: 138000,
     toolCalls: 12,
   });
-  assert.ok(Array.from(notice.text).length <= 100, notice.text);
+  assert.ok(Array.from(notice.text).length <= 20, notice.text);
   assert.ok(Buffer.byteLength(notice.title, "utf8") <= 47, notice.title);
   assert.equal(notice.sound, "success");
   assert.equal(notice.color, "green");
+  assert.equal(Array.from(notice.text).length, 20);
+  assert.ok(notice.text.endsWith("…"));
+});
+
+test("auto notice text is the short summary, not a meta line", () => {
+  const notice = buildAutoNotice({
+    cfg,
+    status: "completed",
+    project: "/tmp/m5stack",
+    summary: "修复登录问题",
+    durationMs: 138000,
+    toolCalls: 12,
+  });
+  assert.equal(notice.text, "修复登录问题");
+  assert.ok(Array.from(notice.text).length <= 20);
 });
 
 test("duration formatting", () => {
